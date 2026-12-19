@@ -1,0 +1,10 @@
+services:
+  - type: worker
+    name: radar-bot-light
+    runtime: python
+    plan: starter
+    buildCommand: echo ok
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
