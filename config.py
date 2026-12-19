@@ -16,4 +16,4 @@ REQUIRE_DANGER = True      # нужен и город, и слово опасн�
 STOP_WORDS = []
 
 ADD_SOURCE = True          # добавлять ссылку на оригинал
-POLL_SECONDS = 30          # как часто проверять канал
+POLL_SECONDS = 10          # как часто проверять канал
