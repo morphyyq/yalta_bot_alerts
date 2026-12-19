@@ -1,7 +1,7 @@
 import os
 
 # Токен бота от @BotFather (локально можно вписать прямо сюда в кавычках)
-BOT_TOKEN = os.getenv("BOT_TOKEN", "1")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "сюда_токен_бота")
 
 # Откуда читаем (публичный канал, без @)
 SOURCE_CHANNEL = "crimea_radar82"

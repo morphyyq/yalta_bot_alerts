@@ -1,10 +1,11 @@
 services:
-  - type: worker
+  - type: web
     name: radar-bot-light
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: echo ok
     startCommand: python bot.py
+    healthCheckPath: /
     envVars:
       - key: BOT_TOKEN
         sync: false

@@ -6,6 +6,8 @@ import logging
 import urllib.request
 import urllib.parse
 import json
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import config
 
@@ -76,7 +78,31 @@ def send(text):
         raise RuntimeError(resp)
 
 
+class PingHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(b"ok")
+
+    def do_HEAD(self):
+        self.send_response(200)
+        self.end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
+def start_ping_server():
+    """Мини-сервер для Render Web Service: отвечает 'ok' на запросы-будильники."""
+    port = int(os.getenv("PORT", "10000"))
+    server = HTTPServer(("0.0.0.0", port), PingHandler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    log.info("Ping-сервер на порту %s", port)
+
+
 def main():
+    start_ping_server()
     source = config.SOURCE_CHANNEL
     page_url = f"https://t.me/s/{source}"
     last_id = None
